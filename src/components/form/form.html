@@ -1,0 +1,63 @@
+<!-- Template del componente Form. Muestra el formulario de descuento y el catálogo de productos. -->
+<section class="w-full flex flex-col justify-center h-full p-4">
+    <h1>Productos</h1>
+
+    <!-- Formulario para ingresar el porcentaje de descuento -->
+    <form action="" class="mb-4 ">
+
+        <label for="descuento">
+            Descuento (%):
+            <!-- [(ngModel)] es "two-way binding": cuando el usuario escribe, la variable
+                 `descuento` en form.ts se actualiza automáticamente, y viceversa. -->
+            <input type="number" name="descuento" class="mr-2 border rounded p-2" [(ngModel)]="descuento">
+        </label>
+
+        <!-- (click) llama al método aplicarDescuento() del componente cuando se hace clic.
+             type="button" evita que el formulario se envíe al servidor. -->
+        <button (click)="aplicarDescuento()" type="button"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold cursor-pointer py-2 px-4 rounded">
+            Aplicar Descuento
+        </button>
+    </form>
+
+    <!-- Contenedor del grid de tarjetas de productos -->
+    <div class="w-full bg-slate-300 rounded-lg p-4 flex flex-wrap gap-2 items-center justify-between">
+
+        <!-- @for itera el array `productos` y renderiza una tarjeta por cada producto.
+             `track $index` ayuda a Angular a identificar cada elemento para optimizar el re-renderizado. -->
+        @for (producto of productos; track $index) {
+        <div class="bg-white rounded-lg p-4 gap-3 flex flex-col items-center justify-center">
+
+            <!-- {{ }} es interpolación: muestra el valor de la propiedad del objeto -->
+            <img src="{{producto.img}}" alt="{{producto.name}}" class="w-1/2 h-32 object-cover mb-2 rounded-lg">
+            <span>{{producto.name}}</span>
+
+            <div>
+                <!-- @if compara el precio original con el precio con descuento.
+                     Si son iguales, no se ha aplicado ningún descuento → muestra solo el precio base.
+                     Si son distintos, ya se aplicó un descuento → muestra ambos precios. -->
+                @if (producto.price == producto.priceConDescuento) {
+                <!-- Sin descuento: muestra el precio normal -->
+                <span>Precio base : ${{producto.price}} </span>
+                } @else {
+                <!-- Con descuento: precio original tachado en rojo + precio nuevo en verde -->
+                <div class="flex gap-2 items-center">
+                    <span class="line-through text-red-500">Precio base : ${{producto.price}}</span>
+                    <span class="text-green-500 font-bold">Precio con descuento :
+                        ${{producto.priceConDescuento}}></span>
+                </div>
+                }
+            </div>
+
+            <p class="text-sm text-gray-600 mt-2">{{producto.description}}</p>
+
+            <!-- Botón pendiente de implementar: aún no tiene lógica para agregar al carrito -->
+            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold cursor-pointer py-2 px-4 rounded">
+                Agregar al Carrito
+            </button>
+        </div>
+        }
+
+    </div>
+
+</section>
