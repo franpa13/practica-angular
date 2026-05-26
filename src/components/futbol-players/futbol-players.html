@@ -1,0 +1,29 @@
+<section class="w-full h-full flex flex-col gap-5 justify-center items-center p-6">
+    <form (ngSubmit)="buscar()" action="" class="flex flex-col gap-2">
+        <input [(ngModel)]="playerSearch" type="text" name="playerSearch" class="p-2 border border-blue-500 rounded "
+            placeholder="buscar jugador por nombre ....">
+
+        <button type="submit" class="border border-blue-500 p-2 bg-blue-500 ">Buscar</button>
+    </form>
+    <table class="border rounded-lg border-blue-500">
+        <thead>
+            <th class="p-3 border">Nombre</th>
+            <th class="p-3 border">Equipo</th>
+
+        </thead>
+        <tbody>
+            @for (player of players(); track $index) {
+            <tr class="border">
+                <td class="p-3 border">
+                    {{player.name}}
+                </td>
+                <td class="p-3">
+                    {{player.teamName}}
+                </td>
+            </tr>
+            }
+
+
+        </tbody>
+    </table>
+</section>

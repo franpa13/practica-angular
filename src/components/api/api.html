@@ -1,0 +1,21 @@
+<section class="w-full h-screen bg-gray-100 flex flex-col  gap-4 p-4">
+
+    <h1 class="text-3xl font-bold mt-4">API F1</h1>
+
+    <!-- Contenedor para mostrar los productos obtenidos de la API -->
+    <div class="w-full bg-slate-300 rounded-lg p-4 flex flex-wrap gap-2 items-center justify-between">
+        <form action="">
+            <label for="searchValue">
+                Año de la temporada
+                <input type="number" name="searchValue" class="mr-2 border rounded p-2" [(ngModel)]="searchValue">
+            </label>
+            <button type="button" (click)="buscar(searchValue)"
+                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Buscar</button>
+        </form>
+    </div>
+    @if (loader()) {
+    <div class="h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-t-transparent"></div>
+    }@else{
+    <app-table-races [carreras]="carreras()" />
+    }
+</section>

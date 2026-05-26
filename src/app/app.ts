@@ -3,10 +3,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Form } from "../components/form/form";
+import { Api } from "../components/api/api";
+import { FutbolPlayers } from "../components/futbol-players/futbol-players";
 
 @Component({
   selector: 'app-root',        // Coincide con <app-root> en index.html
-  imports: [RouterOutlet, Form], // Registra los componentes que usa este template
+  imports: [RouterOutlet, Form, Api, FutbolPlayers], // Registra los componentes que usa este template
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

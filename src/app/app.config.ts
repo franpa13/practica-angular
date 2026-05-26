@@ -4,10 +4,12 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
+import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(), // Captura errores globales del navegador (ej. promesas sin catch)
-    provideRouter(routes)                 // Activa el sistema de rutas con las rutas definidas en app.routes.ts
+    provideRouter(routes),
+    provideHttpClient()    // Activa el sistema de rutas con las rutas definidas en app.routes.ts
   ]
 };

@@ -1,0 +1,21 @@
+<table class="border">
+    <thead>
+        <tr>
+            <th class="px-4 py-2">ID</th>
+            <th class="px-4 py-2">Nombre</th>
+            <th class="px-4 py-2">País</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (carreras.length == 0) {
+          <tr class="text-center w-full" >No se encontraron respuestas</tr>
+        }
+        @for (carrera of carreras; track $index) {
+        <tr>
+            <td class="px-4 py-2">{{ carrera.race_id }}</td>
+            <td class="px-4 py-2">{{ carrera.name }}</td>
+            <td class="px-4 py-2">{{ carrera.country }}</td>
+        </tr>
+        }
+    </tbody>
+</table>
